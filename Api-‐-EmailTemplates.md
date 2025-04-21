@@ -2,7 +2,7 @@ To maintain a consistent look and feel for emails and to separate content from l
 
 Specific dynamic content (like user-specific links or names) is inserted into these templates at runtime by replacing predefined placeholder strings. This process is handled within service classes in the Business Logic layer, such as the `EmailServiceManager`.
 
-## Templating Mechanism
+# Templating Mechanism
 
 The core mechanism is in the `EmailServiceManager.PrepareEmailVerificationEmailAndSend` method.
 
@@ -40,7 +40,7 @@ The following HTML templates are currently used:
 
 *(Other templates can be added following the same pattern as needed.)*
 
-## Location & Configuration
+# Location & Configuration
 
 * These HTML template files reside in the `EmailTemplates` folder within the project structure.
 * It's important that these files are included in the build output so they can be found at runtime. Ensure the "Copy to Output Directory" property for these files is set appropriately (e.g., "Copy if newer" or "Copy always") in the project file (`.csproj`).
