@@ -4,14 +4,14 @@ This `CacheManager` class, located in the `ModularNet.Business.Implementations` 
 
 Compared to a previous version, this implementation acts as a **thin facade**, directly delegating caching operations (Save, Get, Remove) to an injected `ICacheRepository`. The responsibility for handling different cache types (`CacheType.InMemory`, `CacheType.Redis`) and checking configuration flags (like whether a cache type is enabled) now resides within the implementation of `ICacheRepository`.
 
-## Dependencies
+# Dependencies
 
 This manager relies on the following injected services:
 
 * `ILogger<CacheManager>`: For logging cache operations initiated through the manager.
 * `ICacheRepository`: An interface (likely implemented in the Infrastructure layer) that abstracts the underlying cache storage mechanisms. This repository is responsible for handling the actual interaction with In-Memory or Redis caches based on the provided `CacheType`.
 
-## Responsibilities & Methods
+# Responsibilities & Methods
 
 The manager simply passes requests along to the injected repository:
 
@@ -35,7 +35,7 @@ The manager simply passes requests along to the injected repository:
 * **Purpose:** Initiates the removal of expired items for a specific cache type.
 * **Mechanism:** Directly calls `_cacheRepository.RemoveExpiredItems`, passing the `cacheType`. *(Note: This method is private in the manager but shows that cleanup logic is also delegated).*
 
-## Role in ModularNet Architecture
+# Role in ModularNet Architecture
 
 Positioned in the **Business Logic layer**, this revised `CacheManager`:
 
