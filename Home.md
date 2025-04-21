@@ -1,4 +1,4 @@
-# Welcome to the ModularNet Project Wiki!
+# Welcome to the ModularNet Project Wiki
 
 This wiki provides documentation and insights into the **ModularNet architecture** as implemented in this project. The goal is to build a robust, maintainable, and testable .NET application.
 
