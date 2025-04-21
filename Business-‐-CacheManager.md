@@ -1,53 +1,44 @@
 # Overview
 
-The `CacheManager` class, part of the `ModularNet.Business.Implementations` namespace, provides a unified interface (`ICacheManager`) for interacting with different types of caches within the application, namely In-Memory cache and Redis cache. It acts as a facade, allowing other services to perform cache operations (save, get, remove) without needing direct knowledge of the specific underlying cache implementation being targeted.
+This `CacheManager` class, located in the `ModularNet.Business.Implementations` namespace, serves as the primary service within the Business Logic layer for interacting with the application's caching mechanisms. It implements the `ICacheManager` interface.
 
-A key feature of this manager is its ability to enable or disable specific cache types based on application settings.
+Compared to a previous version, this implementation acts as a **thin facade**, directly delegating caching operations (Save, Get, Remove) to an injected `ICacheRepository`. The responsibility for handling different cache types (`CacheType.InMemory`, `CacheType.Redis`) and checking configuration flags (like whether a cache type is enabled) now resides within the implementation of `ICacheRepository`.
 
-# Dependencies
+## Dependencies
 
-The `CacheManager` relies on the following components injected via its constructor:
+This manager relies on the following injected services:
 
-* `ILogger<CacheManager>`: For logging cache operations and potential issues.
-* `IRedisRepository`: An interface (implemented in Infrastructure) for interacting directly with the Redis cache.
-* `IInMemoryCacheRepository`: An interface (implemented in Infrastructure or potentially Business) for interacting with the local in-memory cache.
-* `IConfiguration`: Used to access application settings, specifically to retrieve the `AppSettings` object during construction.
+* `ILogger<CacheManager>`: For logging cache operations initiated through the manager.
+* `ICacheRepository`: An interface (likely implemented in the Infrastructure layer) that abstracts the underlying cache storage mechanisms. This repository is responsible for handling the actual interaction with In-Memory or Redis caches based on the provided `CacheType`.
 
-The manager reads and stores the `AppSettings` in its constructor to check the `MemoryCacheEnabled` and `RedisCacheEnabled` flags later.
+## Responsibilities & Methods
 
-# Core Logic & Methods
+The manager simply passes requests along to the injected repository:
 
-The manager routes cache operations based on the specified `CacheType` enum and checks if that cache type is enabled in the application settings (`AppSettings.ModularNetConfig`).
+### `async Task SaveInCache<T>(string item, T value, CacheType cacheType, int cacheExpirationSeconds = 30)`
 
-* **`async Task SaveInCache<T>(string item, T value, CacheType cacheType, int cacheExpirationSeconds = 30)`**
-    * **Purpose:** Saves a generic value (`value`) associated with a specific key (`item`) into the cache specified by `cacheType`.
-    * **Mechanism:**
-        1. Uses a `switch` statement on the `cacheType` parameter (`CacheType.InMemory` or `CacheType.Redis`).
-        2. **Checks if Enabled:** Before delegating, it checks the corresponding boolean flag (`_appSettings.ModularNetConfig.MemoryCacheEnabled` or `_appSettings.ModularNetConfig.RedisCacheEnabled`).
-        3. **Delegates Operation:** If the specified cache type is enabled, it calls the appropriate repository method (`_inMemoryCacheRepository.SaveToInMemoryCache` or `_redisRepository.SaveToRedisCache`), passing the key, value, and expiration time (defaulting to 30 seconds if not provided).
-        4. If the cache type is disabled or unknown, the operation is skipped or an `ArgumentOutOfRangeException` is thrown, respectively.
+* **Purpose:** Requests the saving of an item to the specified cache type via the repository.
+* **Mechanism:** Directly calls `_cacheRepository.SaveInCache`, passing along the `item` key, `value`, `cacheType`, and `cacheExpirationSeconds`. The repository implementation handles the logic, including potentially checking if the specified `cacheType` is enabled in settings.
 
-* **`async Task<T?> GetFromCache<T>(string itemKey, CacheType cacheType)`**
-    * **Purpose:** Retrieves a cached item of type `T` using its `itemKey` from the cache specified by `cacheType`.
-    * **Mechanism:**
-        1. Uses a `switch` statement on `cacheType`.
-        2. **Checks if Enabled:** Verifies if the target cache type is enabled in settings.
-        3. **Delegates Operation:** If enabled, it calls the appropriate repository method (`_inMemoryCacheRepository.GetFromInMemoryCache` or `_redisRepository.GetFromRedisCache`) to retrieve the data.
-        4. **Handles Disabled Cache:** If the specified cache type is disabled in settings, it returns the default value for type `T` (e.g., `null` for objects).
-        5. Throws `ArgumentOutOfRangeException` for unknown cache types.
+### `async Task<T?> GetFromCache<T>(string itemKey, CacheType cacheType)`
 
-* **`async Task RemoveFromCache(string item, CacheType cacheType)`**
-    * **Purpose:** Removes a cached item identified by `item` (key) from the cache specified by `cacheType`.
-    * **Mechanism:**
-        1. Uses a `switch` statement on `cacheType`.
-        2. **Checks if Enabled:** Checks if the target cache type is enabled.
-        3. **Delegates Operation:** If enabled, it calls the appropriate repository method (`_inMemoryCacheRepository.RemoveFromInMemoryCache` or `_redisRepository.RemoveFromRedisCache`) to remove the item.
-        4. If the cache type is disabled or unknown, the operation is skipped or an `ArgumentOutOfRangeException` is thrown.
+* **Purpose:** Requests the retrieval of an item from the specified cache type via the repository.
+* **Mechanism:** Directly calls `_cacheRepository.GetFromCache<T>`, passing the `itemKey` and `cacheType`. The repository implementation handles retrieving from the correct store and potentially returning `default(T)` if the cache type is disabled or the item is not found.
+
+### `async Task RemoveFromCache(string item, CacheType cacheType)`
+
+* **Purpose:** Requests the removal of an item from the specified cache type via the repository.
+* **Mechanism:** Directly calls `_cacheRepository.RemoveFromCache`, passing the `item` key and `cacheType`.
+
+### `async Task RemoveExpiredItems(CacheType cacheType)` (Private Method)
+
+* **Purpose:** Initiates the removal of expired items for a specific cache type.
+* **Mechanism:** Directly calls `_cacheRepository.RemoveExpiredItems`, passing the `cacheType`. *(Note: This method is private in the manager but shows that cleanup logic is also delegated).*
 
 ## Role in ModularNet Architecture
 
-Positioned in the **Business Logic layer**, the `CacheManager` serves as an abstraction layer over caching infrastructure.
+Positioned in the **Business Logic layer**, this revised `CacheManager`:
 
-* **Facade Pattern:** It simplifies interaction with different cache types through a single interface (`ICacheManager`).
-* **Configuration-Driven Behavior:** Allows enabling/disabling caching strategies via `appsettings.json` without code changes in the components using `ICacheManager`.
-* **Decoupling:** It decouples business logic components that need caching from the specific implementation details of `IInMemoryCacheRepository` and `IRedisRepository` (which reside in the Infrastructure layer).
+* Acts as a clean, thin facade over the `ICacheRepository`.
+* Provides a stable `ICacheManager` interface for other business components to depend on for caching needs.
+* Decouples business logic from the complexities of cache selection and implementation details, which are now fully encapsulated within the `ICacheRepository` implementation(s) in the Infrastructure layer. This improves Separation of Concerns compared to implementations where the manager contains switching logic
