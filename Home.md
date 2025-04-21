@@ -2,7 +2,7 @@
 
 This wiki provides documentation and insights into the **ModularNet architecture** as implemented in this project. The goal is to build a robust, maintainable, and testable .NET application.
 
-## What is ModularNet?
+# What is ModularNet?
 
 ModularNet is a **layered, modular architecture** emphasising a strong **separation of concerns**. It achieves this by leveraging:
 
