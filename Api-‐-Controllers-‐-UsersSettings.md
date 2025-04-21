@@ -17,7 +17,7 @@ It depends on the following injected services:
 ### 1. Get User Settings for Current User
 
 * **Route:** `POST /userssettings/get-by-user`
-* **Attribute Note:** This endpoint uses `[HttpPost]` which is slightly unconventional for a 'get' operation. This might be due to implementation details related to retrieving the user ID from the request context rather than URL parameters.
+* **Attribute Note:** This endpoint uses `[HttpPost]` which is slightly unconventional for a 'get' operation. This is due to implementation details related to retrieving the user ID from the request context rather than URL parameters.
 * **Authorization:** Requires authentication and `ModularNet.Api.Access` scope.
 * **Purpose:** Retrieves all settings associated with the currently authenticated user.
 * **Logic:**
@@ -33,7 +33,7 @@ It depends on the following injected services:
 
 * **Route:** `POST /userssettings/create-or-update`
 * **Authorization:** Requires authentication and `ModularNet.Api.Access` scope.
-* **Purpose:** Creates new user settings or updates existing ones based on the data provided in the request. This likely handles multiple settings at once.
+* **Purpose:** Creates new user settings or updates existing ones based on the data provided in the request. This handles multiple settings at once.
 * **Request Body:** Expects a `CreateOrUpdateUserSettingsRequest` object, which presumably contains a collection of `UserSetting` data to be saved.
 * **Logic:**
     1.  Receives the `CreateOrUpdateUserSettingsRequest` data from the request body.
