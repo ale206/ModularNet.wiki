@@ -6,7 +6,7 @@ The `Program.cs` file is the main entry point for the ASP.NET Core Web API appli
 * Configuring application services and registering them with the built-in Dependency Injection (DI) container.
 * Defining the HTTP request processing pipeline by configuring middleware components.
 
-## Key Configuration Areas
+# Key Configuration Areas
 
 This file orchestrates the configuration of various essential aspects of the API:
 
@@ -28,6 +28,6 @@ This file orchestrates the configuration of various essential aspects of the API
     * CORS policy enforcement.
     * Request logging via Serilog.
 
-## Structure
+# Structure
 
 The configuration logic within `Program.cs` is organised using local functions (like `ConfigureLogging`, `ConfigureServices`, `ConfigureMiddleware`, `RegisterDomainServices`) for better readability and maintainability. The entire application startup is wrapped in a global `try-catch-finally` block to ensure robust logging during initialisation and shutdown.
