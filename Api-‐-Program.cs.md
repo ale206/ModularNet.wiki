@@ -1,6 +1,4 @@
-# Program.cs
-
-## Overview
+# Overview
 
 The `Program.cs` file is the main entry point for the ASP.NET Core Web API application. Utilising the Minimal API hosting model introduced in .NET 6+, it is responsible for bootstrapping the entire application. Its primary roles include:
 
