@@ -4,7 +4,7 @@ The `AppSettingsManager` class, located in the `ModularNet.Business.Implementati
 
 It coordinates configuration from various sources and integrates with the secrets management system.
 
-## Dependencies
+# Dependencies
 
 This manager relies on several services injected via its constructor:
 
@@ -13,7 +13,7 @@ This manager relies on several services injected via its constructor:
 * `ISecretsManager`: An abstraction used to retrieve secrets securely from a vault (like Azure Key Vault).
 * `ILogger<AppSettingsManager>`: Used for logging the manager's operations.
 
-## Core Logic: `GetAppSettings()` Method
+# Core Logic: `GetAppSettings()` Method
 
 This is the primary method exposed by the manager. When other parts of the application need the `AppSettings`, they call this method. Its logic ensures appropriate values are returned based on the environment:
 
@@ -31,7 +31,7 @@ This is the primary method exposed by the manager. When other parts of the appli
     * If `_secretsManager` cannot retrieve a secret (returns null), the corresponding field is set to an empty string.
     * The method returns the **modified `AppSettings` object**, now containing the securely fetched secrets in place of any placeholder values from configuration files.
 
-## Role in Configuration Strategy
+# Role in Configuration Strategy
 
 The `AppSettingsManager` implements a secure configuration pattern:
 
@@ -40,6 +40,6 @@ The `AppSettingsManager` implements a secure configuration pattern:
 * It clearly separates the handling of configuration based on the runtime environment.
 * This allows `appsettings.json` to contain non-sensitive defaults or placeholders for secrets without exposing actual production credentials in source control.
 
-## DI Registration
+# DI Registration
 
 This service (`AppSettingsManager`) and its interface (`IAppSettingsManager`) are registered in the Dependency Injection container within `Program.cs`. Other services that need access to `AppSettings` can then inject `IAppSettingsManager`.
