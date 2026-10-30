@@ -6,7 +6,7 @@ Implements `IDbConnectionFactory` to resolve the MySQL connection string by envi
 
 ## Properties & Methods
 
-- **`DbTransaction? CurrentTransaction { get; }`**: The active transaction on the scoped connection, or `null` if running in autocommit mode.
+- **`DbTransaction? CurrentDbTransaction { get; }`**: The active transaction on the scoped connection, or `null` if running in autocommit mode.
 - **`Task<DbConnection> GetConnection()`**: Lazily creates, opens, and caches the scoped `DbConnection` for reuse across all repositories in the request.
 - **`Task<string> GetDbConnectionString()`**: Returns `ConnectionStrings:ModularNetConnectionString` from `IConfiguration` in `Development`, or fetches the `"connection-string"` secret via `_secretsRepository.GetSecret` in non-Development environments.
 - **`DbConnection GetDbConnection(string connectionString)`**: Sets `Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true` and returns a new `MySqlConnection(connectionString)`.

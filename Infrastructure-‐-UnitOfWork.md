@@ -38,6 +38,6 @@ catch
 ### Repository Integration
 Repositories inject `IDbConnectionFactory` and execute queries using the shared scoped connection and active transaction:
 ```csharp
-var connection = await _dbConnectionFactory.GetConnection();
-await connection.ExecuteAsync(sql, param, transaction: _dbConnectionFactory.CurrentTransaction);
+var dbConnection = await _dbConnectionFactory.GetConnection();
+await dbConnection.ExecuteAsync(sql, param, transaction: _dbConnectionFactory.CurrentDbTransaction);
 ```
