@@ -2,7 +2,7 @@
 
 Implements `IRedisRepository` to read, write, and delete items in Azure Cache for Redis using `StackExchange.Redis` and `Newtonsoft.Json`. Registered in `InfrastructureServiceRegistration.cs` and consumed by `CacheManager`.
 
-**Dependencies:** `IRedisConnectionFactory`, `ILogger<RedisRepository>`, `IHostingEnvironment`
+**Dependencies:** `IRedisConnectionFactory`, `ILogger<RedisRepository>`, `IHostingEnvironment`, `IConfiguration`
 
 ## Methods
 

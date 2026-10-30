@@ -2,7 +2,7 @@
 
 Implements `IAuditsManager` to record application audit events. Registered in `BusinessServiceRegistration.cs`.
 
-**Dependencies:** `IAuditsRepository`, `ILogger<AuditsManager>`
+**Dependencies:** `IAuditsRepository`
 
 ## Methods
 

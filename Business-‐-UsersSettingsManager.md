@@ -2,7 +2,7 @@
 
 Implements `IUsersSettingsManager` to read, create, and update user settings with in-memory caching. Registered in `BusinessServiceRegistration.cs`.
 
-**Dependencies:** `IUsersSettingsRepository`, `ICacheManager`, `ILogger<UsersSettingsManager>`
+**Dependencies:** `IUsersSettingsRepository`, `ICacheManager`
 
 ## Methods
 

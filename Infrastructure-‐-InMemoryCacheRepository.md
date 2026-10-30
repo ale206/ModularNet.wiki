@@ -2,7 +2,7 @@
 
 Implements `IInMemoryCacheRepository` as a thread-safe (`lock`), in-process memory cache backed by `List<InMemoryCacheItem>`. Registered as a **Singleton** in `InfrastructureServiceRegistration.cs` and consumed by `CacheManager`.
 
-**Dependencies:** `ILogger<InMemoryCacheRepository>`
+**Dependencies:** `ILogger<InMemoryCacheRepository>`, `IConfiguration`
 
 ## Methods
 
