@@ -2,7 +2,7 @@
 
 Implements `IUsersRepository` for all MySQL persistence operations on the `user` table using Dapper. Registered in `InfrastructureServiceRegistration.cs`.
 
-**Dependencies:** `IUnitOfWork`, `ILogger<UsersRepository>`
+**Dependencies:** `IDbConnectionFactory`, `ILogger<UsersRepository>`
 
 ## Methods
 

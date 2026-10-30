@@ -9,7 +9,8 @@ For mandatory test naming conventions and helper rules, see [Coding Standards â€
 - **Test Classes:**
   - `UsersManagerTests.cs`: Tests user registration, transaction-coordinated login, and retrieval in `UsersManager`.
   - `UsersSettingsManagerTests.cs`: Tests user settings caching, retrieval, and transaction-coordinated batch updates.
-  - `UnitOfWorkTests.cs`: Tests lazy connection management, transaction coordination, rollback on error, and disposal in `UnitOfWork`.
+  - `UnitOfWorkTests.cs`: Tests transaction coordination delegation to `IDbConnectionFactory`.
+  - `DbConnectionFactoryTests.cs`: Tests scoped connection lifecycle, transaction begin, commit, rollback, and disposal in `DbConnectionFactory`.
   - `CacheManagerTests.cs`: Tests in-memory and Redis cache routing in `CacheManager`.
   - `EncryptManagerTests.cs`: Tests AES encryption/decryption, hashing, and verification codes in `EncryptManager`.
 - **Test Data Helpers (`Helpers/`):**

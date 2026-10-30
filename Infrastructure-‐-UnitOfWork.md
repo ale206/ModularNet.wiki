@@ -1,13 +1,11 @@
 # Infrastructure — UnitOfWork
 
-`UnitOfWork` implements `IUnitOfWork` in `ModularNet.Infrastructure` to coordinate database connections and transactions across repositories in a single scoped request without distributed transaction (MSDTC) escalation.
+`UnitOfWork` implements `IUnitOfWork` in `ModularNet.Infrastructure` to coordinate database transactions across repositories in a single scoped request without distributed transaction (MSDTC) escalation.
 
 ## Interface
 
-`IUnitOfWork` inherits `IDisposable` and `IAsyncDisposable`, exposing:
-- `Task<IDbConnection> GetConnection()`: Lazily obtains an open `DbConnection` from `IDbConnectionFactory`.
-- `IDbTransaction? Transaction { get; }`: Returns the active transaction, or `null` when running in autocommit mode.
-- `Task BeginTransaction()`: Starts a new database transaction.
+`IUnitOfWork` is consumed by Business managers and intentionally hides low-level database connection details:
+- `Task BeginTransaction()`: Starts a new database transaction via `IDbConnectionFactory`.
 - `Task Commit()`: Commits and disposes the active transaction.
 - `Task Rollback()`: Rolls back and disposes the active transaction.
 
@@ -38,8 +36,8 @@ catch
 ```
 
 ### Repository Integration
-Repositories inject `IUnitOfWork` and pass `transaction: _unitOfWork.Transaction` to Dapper queries:
+Repositories inject `IDbConnectionFactory` and execute queries using the shared scoped connection and active transaction:
 ```csharp
-var connection = await _unitOfWork.GetConnection();
-await connection.ExecuteAsync(sql, param, transaction: _unitOfWork.Transaction);
+var connection = await _dbConnectionFactory.GetConnection();
+await connection.ExecuteAsync(sql, param, transaction: _dbConnectionFactory.CurrentTransaction);
 ```
