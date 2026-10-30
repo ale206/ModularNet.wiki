@@ -1,13 +1,16 @@
-# Welcome to the ModularNet Project Wiki
+# Welcome to the ModularNet Wiki
 
-This wiki provides documentation and insights into the **ModularNet architecture** as implemented in this project. The goal is to build a robust, maintainable, and testable .NET application.
+This wiki provides component-level documentation for the **ModularNet** solution.
 
-# What is ModularNet?
+For architectural rules, layer dependency constraints, naming conventions, testing standards, and how to add new features, refer to **[Coding Standards](https://github.com/ale206/ModularNet/blob/main/coding-standards.md)** in the main repository.
 
-ModularNet is a **layered, modular architecture** emphasising a strong **separation of concerns**. It achieves this by leveraging:
+## Solution Overview
 
-1.  **Distinct Layers:** Each layer (Domain, Application, Business Logic, Infrastructure, Shared) has specific, well-defined responsibilities.
-2.  **Interface-Based Communication:** Interactions between key layers (Application <-> Business Logic, Business Logic <-> Infrastructure) happen strictly through interfaces.
-3.  **Dependency Injection (DI):** DI is used extensively to provide implementations of interfaces, decoupling layers from concrete classes in other layers.
+ModularNet is organized into five core layers plus two test projects:
 
-The core idea is to isolate the application's business logic from UI/API concerns and external infrastructure details (databases, caches, external APIs). This makes the system more adaptable and easier to manage.
+- **Api (`ModularNet.Api`):** Controllers, middlewares (`FirebaseAuthenticationMiddleware`, `UserIdExtractionMiddleware`), API helpers (`TokenHelper`), email HTML templates, and application startup (`Program.cs`, `ApiServiceRegistration.cs`).
+- **Business (`ModularNet.Business`):** Core business logic implemented in `*Manager` classes (`UsersManager`, `AuthManager`, `CacheManager`, `AppSettingsManager`, `SecretsManager`, `EncryptManager`, `EmailServiceManager`, `EmailVerifierManager`, `UsersSettingsManager`, `WebAppConfigsManager`, `AuditsManager`, `LogsManager`, `HealthChecksManager`), registered in `BusinessServiceRegistration.cs`.
+- **Domain (`ModularNet.Domain`):** Pure POCOs (`Entities`, `Requests`), `Enums`, and `CustomExceptions` with no business logic.
+- **Infrastructure (`ModularNet.Infrastructure`):** External service connectors and data access implemented in `*Repository` and provider/factory classes (`UsersRepository`, `UsersSettingsRepository`, `AppSettingsRepository`, `SecretsRepository`, `InMemoryCacheRepository`, `RedisRepository`, `EmailServiceRepository`, `AuditsRepository`, `LogsRepository`, `HealthChecksRepository`, `AuthenticationService`, `JwtProvider`, `DbConnectionFactory`, `RedisConnectionFactory`), registered in `InfrastructureServiceRegistration.cs`.
+- **Shared (`ModularNet.Shared`):** Stateless utilities (`DateHelper`, `EnumHelper`).
+- **Tests (`ModularNet.UnitTests`, `ModularNet.IntegrationTests`):** xUnit and Moq unit tests for business managers and end-to-end integration tests.
