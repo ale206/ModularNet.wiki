@@ -2,7 +2,7 @@
 
 Implements `IUsersSettingsRepository` for MySQL CRUD operations on the `user_setting` table using Dapper. Registered in `InfrastructureServiceRegistration.cs`.
 
-**Dependencies:** `IDbConnectionFactory`, `ILogger<UsersSettingsRepository>`
+**Dependencies:** `IUnitOfWork`, `ILogger<UsersSettingsRepository>`
 
 ## Methods
 

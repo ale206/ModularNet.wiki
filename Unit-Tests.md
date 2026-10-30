@@ -6,10 +6,13 @@ For mandatory test naming conventions and helper rules, see [Coding Standards â€
 
 ## Structure
 
-- **Test Classes (`*ManagerTests.cs`):**
-  - `UsersManagerTests.cs`: Tests user registration, login, and retrieval in `UsersManager`.
+- **Test Classes:**
+  - `UsersManagerTests.cs`: Tests user registration, transaction-coordinated login, and retrieval in `UsersManager`.
+  - `UsersSettingsManagerTests.cs`: Tests user settings caching, retrieval, and transaction-coordinated batch updates.
+  - `UnitOfWorkTests.cs`: Tests lazy connection management, transaction coordination, rollback on error, and disposal in `UnitOfWork`.
   - `CacheManagerTests.cs`: Tests in-memory and Redis cache routing in `CacheManager`.
   - `EncryptManagerTests.cs`: Tests AES encryption/decryption, hashing, and verification codes in `EncryptManager`.
 - **Test Data Helpers (`Helpers/`):**
   - `UsersHelper.GetUser()`: Returns a populated `User` instance so tests only override properties relevant to the case under test.
+  - `UserSettingsHelper`: Returns populated `UserSetting`, `UserSettingDto`, and `CreateOrUpdateUserSettingsRequest` instances.
   - `AppSettingsHelper.GetAppSettings()`: Returns a populated `AppSettings` instance for unit tests.

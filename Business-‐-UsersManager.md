@@ -2,12 +2,12 @@
 
 Implements `IUsersManager` and encapsulates business logic for user registration, login auditing, status updates, and retrieval. Registered in `BusinessServiceRegistration.cs`.
 
-**Dependencies:** `IUsersRepository`, `ILogger<UsersManager>`, `IEncryptManager`, `IEmailServiceManager`, `IAuditsManager`, `IAuthenticationService`, `IAppSettingsManager`
+**Dependencies:** `IUsersRepository`, `ILogger<UsersManager>`, `IEncryptManager`, `IEmailServiceManager`, `IAuditsManager`, `IAuthenticationService`, `IAppSettingsManager`, `IUnitOfWork`
 
 ## Methods
 
 - **`Task<Guid> RegisterUserInModularNet(RegisterUserRequest registerUserRequest)`**: Updates `UserOid` if the user already exists without one; otherwise creates a `User` with a new `Guid`, IV (`_encryptManager.GenerateInitializationVector`), and verification code (`_encryptManager.GenerateEmailVerificationCode`), saves via `_usersRepository.RegisterUser`, and sends a verification email if `IsEmailVerified` is `false`.
-- **`Task LoginUser(UserSignInRequest userSignInRequest)`**: Writes a `Login` audit via `_auditsManager.WriteAuditToDb` and updates the user's login timestamp via `_usersRepository.UpdateUserLoginDate`.
+- **`Task LoginUser(UserSignInRequest userSignInRequest)`**: Coordinates an atomic transaction via `_unitOfWork`: writes a `Login` audit via `_auditsManager.WriteAuditToDb` and updates the user's login timestamp via `_usersRepository.UpdateUserLoginDate`, rolling back on error.
 - **`Task<User?> GetUserByEmail(string email)`**: Retrieves a user by email via `_usersRepository.GetUserByEmail`.
 - **`Task<User?> GetUserById(Guid userId)`**: Retrieves a user by ID via `_usersRepository.GetUserById`.
 - **`Task<Guid> GetUserIdByEmail(string emailFromToken)`**: Retrieves a user's `Guid` by email via `_usersRepository.GetUserIdByEmail`.

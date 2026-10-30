@@ -2,7 +2,7 @@
 
 Implements `IAuditsRepository` to persist audit records in MySQL using Dapper. Registered in `InfrastructureServiceRegistration.cs`.
 
-**Dependencies:** `IDbConnectionFactory`, `ILogger<LogsRepository>`
+**Dependencies:** `IUnitOfWork`, `ILogger<AuditsRepository>`
 
 ## Methods
 
